@@ -527,9 +527,9 @@ div.parent-modal-box .modal-close-btn:hover {
   border: none;
   border-radius: var(--radius-pill);
   padding: 0.85rem 1.75rem;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.95rem;
+  font-family: Nunito;
+  font-weight: 800;
+  font-size: 16px;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(255, 112, 67, 0.35);
   transition: all 0.2s ease;
@@ -668,7 +668,7 @@ div.parent-modal-box .modal-close-btn:hover {
   font-size: 1.3rem;
   font-weight: 800;
   color: var(--text-dark);
-  font-family: var(--font-heading);
+  font-family: Nunito, sans-serif;
   outline: none;
   transition: all 0.2s ease;
 }
@@ -701,9 +701,9 @@ div.parent-modal-box .modal-close-btn:hover {
   border: none;
   border-radius: var(--radius-pill);
   padding: 0.85rem;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1rem;
+  font-family: Nunito, sans-serif;
+  font-weight: 800;
+  font-size: 16px;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(255, 112, 67, 0.35);
   transition: all 0.2s ease;
