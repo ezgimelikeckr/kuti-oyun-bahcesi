@@ -8,37 +8,77 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   // Üst Kuti Maskotlu Görsel Geri Bildirim ve İpucu Sistemi
+  // Doğru / yanlış geri bildirimi: "Doğru yoldasın!" ve "Bir daha düşün ve tekrar dene" görselleri.
+  // FEEDBACK_CAPTION = false yaparsan sadece görsel görünür (altındaki küçük açıklama yazısı kalkar).
+  const FEEDBACK_CAPTION = true;
+  const FEEDBACK_IMG = { success: 'dogru_cevap.png', error: 'yanlis_cevap.png' };
+  let feedbackTimer = null;
+
   function showVisualFeedback(message, type = "success") {
     let box = document.getElementById("kuti-visual-feedback-card");
-    
+
     if (!box) {
       box = document.createElement("div");
       box.id = "kuti-visual-feedback-card";
-      box.style.cssText = "position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: #E0F2F1; border: 2px solid #00796B; color: #004D40; padding: 10px 20px; border-radius: 20px; font-weight: 700; z-index: 99999; opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease; pointer-events: none; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); font-size: 0.9rem;";
+      box.style.cssText = "position: fixed; top: 12px; left: 50%; transform: translateX(-50%); background: #E0F2F1; border: 2px solid #00796B; color: #004D40; padding: 10px 20px; border-radius: 20px; font-weight: 700; z-index: 99999; opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease; pointer-events: none; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); font-size: 0.9rem;";
       document.body.appendChild(box);
     }
+    box.style.position = "fixed";
 
-    let kutiIconImg = type === "success" ? "kuti_mutlu.png" : "kuti_merakli.png";
-    let bgColor = type === "success" ? "#E8F5E9" : type === "error" ? "#FFEBEE" : "#E0F2F1";
-    let borderColor = type === "success" ? "#4CAF50" : type === "error" ? "#E57373" : "#00796B";
-    let textColor = type === "success" ? "#1B5E20" : type === "error" ? "#B71C1C" : "#004D40";
+    // Yazılı kart (bilgi mesajları ve görsel bulunamazsa)
+    const renderTextCard = () => {
+      const kutiIconImg = type === "success" ? "kuti_mutlu.png" : "kuti_merakli.png";
+      const bgColor = type === "success" ? "#E8F5E9" : type === "error" ? "#FFEBEE" : "#E0F2F1";
+      const borderColor = type === "success" ? "#4CAF50" : type === "error" ? "#E57373" : "#00796B";
+      const textColor = type === "success" ? "#1B5E20" : type === "error" ? "#B71C1C" : "#004D40";
+      box.style.background = bgColor;
+      box.style.border = `2px solid ${borderColor}`;
+      box.style.color = textColor;
+      box.style.padding = "10px 20px";
+      box.style.borderRadius = "20px";
+      box.style.boxShadow = "0 4px 12px rgba(0,0,0,0.12)";
+      box.style.flexDirection = "row";
+      box.style.gap = "10px";
+      box.innerHTML = `
+        <img src="${kutiIconImg}" alt="Kuti" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1.5px solid ${borderColor};">
+        <span>${message}</span>
+      `;
+    };
 
-    box.style.background = bgColor;
-    box.style.borderColor = borderColor;
-    box.style.color = textColor;
-
-    box.innerHTML = `
-      <img src="${kutiIconImg}" alt="Kuti" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1.5px solid ${borderColor};">
-      <span>${message}</span>
-    `;
+    if (FEEDBACK_IMG[type]) {
+      // Görselli geri bildirim (kenarlıksız, görselin kendi çerçevesiyle)
+      box.style.background = "transparent";
+      box.style.border = "none";
+      box.style.padding = "0";
+      box.style.borderRadius = "0";
+      box.style.boxShadow = "none";
+      box.style.flexDirection = "column";
+      box.style.gap = "4px";
+      box.innerHTML = "";
+      const img = document.createElement("img");
+      img.className = "feedback-banner";
+      img.alt = type === "success" ? "Doğru yoldasın!" : "Bir daha düşün ve tekrar dene";
+      img.draggable = false;
+      setImgWithFallback(img, [G(FEEDBACK_IMG[type])], renderTextCard);
+      box.appendChild(img);
+      if (FEEDBACK_CAPTION && message) {
+        const cap = document.createElement("span");
+        cap.className = "feedback-caption";
+        cap.textContent = message;
+        box.appendChild(cap);
+      }
+    } else {
+      renderTextCard();
+    }
 
     box.style.opacity = "1";
     box.style.transform = "translateX(-50%) translateY(4px)";
 
-    setTimeout(() => {
+    clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(() => {
       box.style.opacity = "0";
       box.style.transform = "translateX(-50%) translateY(0)";
-    }, 2200);
+    }, 2400);
   }
 
   const welcomeOverlay = document.getElementById('kuti-welcome-overlay');
@@ -393,7 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 6 yaş: Kuti'nin Duygu Hikâyesini Kur (imgeleme - olay + duygu + çözüm kartını sırayla
   //         başlangıç/orta/son alanına yerleştirerek hikâyeyi kur)
   // Oyun görselleri: gorseller/<yas>/<köşe>/<dosya>
-  const G = (p) => 'gorseller/' + p;
+  const G = (p) => 'assets/' + p;
 
   const DUYGU_GAME_DATA = {
     '3': {
@@ -1171,7 +1211,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ve farklı klasörlerle (kök, gorseller/, images/, img/) dener. Bulduğu yolu hatırlar.
   const IMG_OK = {};
   const IMG_ALIAS = { 'kuti_oyuncagini_kaybediyor': ['kuti_oyuncağını_kaybediyor'] };
-  const IMG_EXTRA_DIRS = ['gorseller/', '', 'images/', 'img/'];
+  const IMG_EXTRA_DIRS = ['assets/', 'assets/images/', 'assets/gorseller/', 'gorseller/', '', 'images/', 'img/'];
   ['3_yas', '4_5_yas', '6_yas'].forEach(a => ['beceri', 'doga', 'duygu', 'oz_bakim'].forEach(c => IMG_EXTRA_DIRS.push('gorseller/' + a + '/' + c + '/')));
   // zip'ten çıkan ham klasör adları (kuti_oyun/3 yas_grubu/beceri_kosesi/ ...)
   ['3 yas_grubu', '4_5_yas_grubu', '6_yas_grubu'].forEach(a => ['beceri_kosesi', 'doga_kosesi', 'duygu_kosesi', 'oz_bakim_kosesi'].forEach(c => { IMG_EXTRA_DIRS.push(a + '/' + c + '/'); IMG_EXTRA_DIRS.push('kuti_oyun/' + a + '/' + c + '/'); }));
@@ -1899,11 +1939,33 @@ document.addEventListener('DOMContentLoaded', () => {
       stage.insertBefore(bar, stage.firstChild);
       bar.addEventListener('click', (e) => {
         const d = e.target.closest('.game-pager-dot');
-        if (d) { gamePage[corner] = parseInt(d.dataset.i, 10); renderGamePages(corner); }
+        if (d) { gamePage[corner] = parseInt(d.dataset.i, 10); renderGamePages(corner); return; }
+        if (e.target.closest('.game-next-btn')) {
+          clearTimeout(gameAdvanceTimer[corner]);
+          gamePage[corner] = (gamePage[corner] + 1) % PAGE_DEFS[corner](currentAgeLevel).length;
+          renderGamePages(corner);
+        }
       });
     }
     bar.innerHTML = `<span class="game-pager-label">Oyun ${cur + 1} / ${pages.length}</span>` +
-      pages.map((_, i) => `<button type="button" class="game-pager-dot${i === cur ? ' active' : ''}" data-i="${i}" aria-label="Oyun ${i + 1}"></button>`).join('');
+      pages.map((_, i) => `<button type="button" class="game-pager-dot${i === cur ? ' active' : ''}" data-i="${i}" aria-label="Oyun ${i + 1}"></button>`).join('') +
+      `<button type="button" class="game-next-btn">Sıradaki ›</button>`;
+  }
+
+  // Duygu köşesinde tek oyun var: "Sıradaki" yeni bir tur başlatır
+  function renderDuyguNext() {
+    const stage = document.querySelector('#duygu-game-stage > div');
+    if (!stage) return;
+    let bar = stage.querySelector('.game-pager');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'game-pager';
+      stage.insertBefore(bar, stage.firstChild);
+      bar.addEventListener('click', (e) => {
+        if (e.target.closest('.game-next-btn')) initDuyguGame(currentAgeLevel);
+      });
+    }
+    bar.innerHTML = '<button type="button" class="game-next-btn">Sıradaki ›</button>';
   }
 
   // Bir oyun bitince kısa bir süre sonra sıradaki oyunun sayfasına geçilir (son oyundan sonra başa döner)
@@ -1919,6 +1981,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function resetGamePages() {
     Object.keys(PAGE_DEFS).forEach(k => { clearTimeout(gameAdvanceTimer[k]); gamePage[k] = 0; renderGamePages(k); });
+    renderDuyguNext();
   }
 
   function updateAgeSystem(level) {

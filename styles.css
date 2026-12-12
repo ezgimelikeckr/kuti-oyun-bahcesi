@@ -527,9 +527,9 @@ div.parent-modal-box .modal-close-btn:hover {
   border: none;
   border-radius: var(--radius-pill);
   padding: 0.85rem 1.75rem;
-  font-family: Nunito;
-  font-weight: 800;
-  font-size: 16px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(255, 112, 67, 0.35);
   transition: all 0.2s ease;
@@ -668,7 +668,7 @@ div.parent-modal-box .modal-close-btn:hover {
   font-size: 1.3rem;
   font-weight: 800;
   color: var(--text-dark);
-  font-family: Nunito, sans-serif;
+  font-family: var(--font-heading);
   outline: none;
   transition: all 0.2s ease;
 }
@@ -701,9 +701,9 @@ div.parent-modal-box .modal-close-btn:hover {
   border: none;
   border-radius: var(--radius-pill);
   padding: 0.85rem;
-  font-family: Nunito, sans-serif;
-  font-weight: 800;
-  font-size: 16px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(255, 112, 67, 0.35);
   transition: all 0.2s ease;
@@ -2277,3 +2277,11 @@ div.parent-modal-box .modal-close-btn:hover {
 .size-card.used { visibility: hidden; }
 .size-img { display: block; width: auto; max-width: 100%; border-radius: 8px; pointer-events: none; }
 .size-slot .size-img { max-height: 112px; }
+
+/* Doğru / yanlış geri bildirim görselleri */
+.feedback-banner { display: block; width: min(340px, 86vw); height: auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.18)); }
+.feedback-caption { font-size: 0.78rem; font-weight: 700; color: #00695C; background: rgba(255,255,255,0.92); padding: 2px 12px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+
+/* "Sıradaki" butonu */
+.game-next-btn { margin-left: 0.5rem; padding: 0.35rem 0.9rem; border: 2px solid #FFB74D; border-radius: 999px; background: #FFF3E0; color: #E65100; font-family: var(--font-heading); font-weight: 800; font-size: 0.8rem; cursor: pointer; touch-action: manipulation; }
+.game-next-btn:hover { background: #FFE0B2; }

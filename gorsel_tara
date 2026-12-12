@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""
+Kuti'nin Oyun Bahçesi - görsel tarayıcı
+
+Projedeki TÜM görselleri (hangi klasörde olursa olsun) bulur ve gorsel_listesi.js dosyasını yazar.
+Oyun, görselleri bu listeden adıyla bulur: klasör düzeni, .jpg/.png farkı ve Türkçe karakterler sorun olmaz.
+Ayrıca oyunun beklediği ama projede bulunamayan görselleri listeler.
+
+Kullanım (index.html'in bulunduğu klasörde):
+    python gorsel_tara.py
+Yeni görsel ekledikçe tekrar çalıştır, sonra sayfayı yenile (Ctrl+F5).
+"""
+import os, sys, json, unicodedata
+
+UZANTILAR = ('.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg')
+ATLA = {'node_modules', '.git', '.vscode', '__pycache__'}
+
+# Oyunun kullandığı görsel adları (uzantısız aranır: .jpg / .png fark etmez)
+BEKLENEN = [
+    "dogru_cevap.png",
+    "yanlis_cevap.png",
+    "agacli_bahce.jpg",
+    "ay_oruntu.jpg",
+    "aycicegi_oruntu.jpg",
+    "bankli_bahce.jpg",
+    "bos_bahce.jpg",
+    "bulut_oruntu.jpg",
+    "bulutlu_bahce.jpg",
+    "buyuk_fil.jpg",
+    "cicek_oruntu.jpg",
+    "cicekli_bahce.jpg",
+    "cimenli_bahce.jpg",
+    "cop_kagit.png",
+    "cop_kutusu.png",
+    "cop_meyve_suyu.png",
+    "cop_sise.png",
+    "en_buyuk_fil.jpg",
+    "en_kucuk_fil.jpg",
+    "gunesli_bahce.jpg",
+    "icon_havlu.png",
+    "ikon_damla.png",
+    "ikon_sabun.png",
+    "kucuk_fil.jpg",
+    "kuti_agac.jpg",
+    "kuti_agac.png",
+    "kuti_bank.png",
+    "kuti_bulutlu.png",
+    "kuti_bulutlu_hava.jpg",
+    "kuti_cicek.jpg",
+    "kuti_cimen.png",
+    "kuti_dis_fircalama.jpg",
+    "kuti_disari_cikma.jpg",
+    "kuti_dondurma_aliyor.jpg",
+    "kuti_dondurma_dusuyor.jpg",
+    "kuti_dondurma_yiyor.jpg",
+    "kuti_el_islat.jpg",
+    "kuti_el_kurula.jpg",
+    "kuti_el_sabun.jpg",
+    "kuti_fidan.jpg",
+    "kuti_fikir_geliyor.jpg",
+    "kuti_filiz.jpg",
+    "kuti_giyinme.jpg",
+    "kuti_gunesli.png",
+    "kuti_gunesli_hava.jpg",
+    "kuti_ilkbahar.jpg",
+    "kuti_kirmizi_alan.jpg",
+    "kuti_kis.jpg",
+    "kuti_kiyafet_degistirme.jpg",
+    "kuti_kule_dusuyor.jpg",
+    "kuti_mascot.jpg",
+    "kuti_mavi_alan.jpg",
+    "kuti_merakli.png",
+    "kuti_mont.jpg",
+    "kuti_montlu.jpg",
+    "kuti_mutlu.png",
+    "kuti_ofkeli.png",
+    "kuti_oyuncagini_kaybediyor.jpg",
+    "kuti_pijama.jpg",
+    "kuti_saksi.jpg",
+    "kuti_sari_alan.jpg",
+    "kuti_sasirmis.png",
+    "kuti_sevimli_gunes.png",
+    "kuti_sonbahar.jpg",
+    "kuti_su_damlasi.jpg",
+    "kuti_tisort.jpg",
+    "kuti_tisortlu.jpg",
+    "kuti_tohum.jpg",
+    "kuti_unutuyor.jpg",
+    "kuti_uyaniyor.jpg",
+    "kuti_uyuma.jpg",
+    "kuti_uzgun.png",
+    "kuti_yagmur.jpg",
+    "kuti_yagmurlu.png",
+    "kuti_yagmurlu_hava.jpg",
+    "kuti_yagmurluk.jpg",
+    "kuti_yagmurluklu.jpg",
+    "kuti_yaz.jpg",
+    "kuti_yuz_yikama.jpg",
+    "lale_oruntu.jpg",
+    "ortanca_fil.jpg",
+    "yildiz_oruntu.jpg"
+]
+
+
+def anahtar(dosya_adi):
+    ad = os.path.splitext(dosya_adi)[0]
+    ad = unicodedata.normalize('NFD', ad)
+    ad = ''.join(ch for ch in ad if unicodedata.category(ch) != 'Mn')
+    return ad.replace('ı', 'i').replace('İ', 'i').lower().replace(' ', '_')
+
+
+def main():
+    kok = os.path.dirname(os.path.abspath(__file__))
+    bulunan = {}
+    for yol, klasorler, dosyalar in os.walk(kok):
+        klasorler[:] = [k for k in klasorler if k not in ATLA]
+        for d in sorted(dosyalar):
+            if d.lower().endswith(UZANTILAR):
+                gorece = os.path.relpath(os.path.join(yol, d), kok).replace(os.sep, '/')
+                bulunan.setdefault(anahtar(d), []).append(gorece)
+    # assets/ içindekiler öncelikli, sonra kısa yollar
+    for k, l in bulunan.items():
+        l.sort(key=lambda p: (not p.startswith('assets/'), len(p), p))
+    cikti = os.path.join(kok, 'gorsel_listesi.js')
+    with open(cikti, 'w', encoding='utf-8') as f:
+        f.write('/* gorsel_tara.py tarafından üretildi - elle düzenleme */\n')
+        f.write('window.GORSEL_LISTESI = ' + json.dumps(bulunan, ensure_ascii=False, indent=1) + ';\n')
+    print('%d görsel adı bulundu -> gorsel_listesi.js yazıldı' % len(bulunan))
+
+    eksik, goruldu = [], set()
+    for b in BEKLENEN:
+        k = anahtar(b)
+        if k not in bulunan and k not in goruldu:
+            goruldu.add(k)
+            eksik.append(b)
+    kopya = {k: l for k, l in bulunan.items() if len(l) > 1}
+    if eksik:
+        print('\nEKSİK (projede bulunamayan, oyunda emoji olarak görünür):')
+        for b in eksik:
+            print('  -', b)
+    else:
+        print('\nBeklenen tüm görseller projede var.')
+    if kopya:
+        print('\nAynı adla birden fazla dosya (ilk sıradaki kullanılır):')
+        for k, l in sorted(kopya.items()):
+            print('  -', k, '->', ', '.join(l))
+
+
+if __name__ == '__main__':
+    main()
