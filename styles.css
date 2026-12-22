@@ -2285,3 +2285,7 @@ div.parent-modal-box .modal-close-btn:hover {
 /* "Sıradaki" butonu */
 .game-next-btn { margin-left: 0.5rem; padding: 0.35rem 0.9rem; border: 2px solid #FFB74D; border-radius: 999px; background: #FFF3E0; color: #E65100; font-family: var(--font-heading); font-weight: 800; font-size: 0.8rem; cursor: pointer; touch-action: manipulation; }
 .game-next-btn:hover { background: #FFE0B2; }
+
+/* Geri bildirim: ekranın ortasında ve büyük */
+#kuti-visual-feedback-card { top: 50% !important; transform: translate(-50%, -50%) !important; font-size: 1.4rem !important; }
+.feedback-banner { width: min(600px, 90vw); }

@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Üst Kuti Maskotlu Görsel Geri Bildirim ve İpucu Sistemi
   // Doğru / yanlış geri bildirimi: "Doğru yoldasın!" ve "Bir daha düşün ve tekrar dene" görselleri.
   // FEEDBACK_CAPTION = false yaparsan sadece görsel görünür (altındaki küçük açıklama yazısı kalkar).
-  const FEEDBACK_CAPTION = true;
+  const FEEDBACK_CAPTION = false;
   const FEEDBACK_IMG = { success: 'dogru_cevap.png', error: 'yanlis_cevap.png' };
   let feedbackTimer = null;
 
@@ -1751,7 +1751,7 @@ document.addEventListener('DOMContentLoaded', () => {
              stages: ['kuti_saksi.jpg', 'kuti_filiz.jpg', 'kuti_cicek.jpg'],
              done: '🎉 Tebrikler! Bitkini besleyerek koca bir çiçek yaptın!' },
     '4-5': { title: '🌱 Kuti Tohum Yetiştiriyor', sequence: ['seed', 'water', 'sun', 'water', 'sun'],
-                         stages: ['kuti_saksi.jpg', 'kuti_saksi.jpg', 'kuti_saksi.jpg', 'kuti_filiz.jpg', 'kuti_filiz.jpg', 'kuti_cicek.jpg'],
+             stages: ['kuti_saksi.jpg', 'kuti_saksi.jpg', 'kuti_saksi.jpg', 'kuti_filiz.jpg', 'kuti_filiz.jpg', 'kuti_cicek.jpg'],
              done: '🎉 Kuti tohumunu harika bir şekilde yetiştirdi!' }
   };
 
