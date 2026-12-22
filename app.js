@@ -1751,7 +1751,7 @@ document.addEventListener('DOMContentLoaded', () => {
              stages: ['kuti_saksi.jpg', 'kuti_filiz.jpg', 'kuti_cicek.jpg'],
              done: '🎉 Tebrikler! Bitkini besleyerek koca bir çiçek yaptın!' },
     '4-5': { title: '🌱 Kuti Tohum Yetiştiriyor', sequence: ['seed', 'water', 'sun', 'water', 'sun'],
-             stages: ['kuti_saksi.jpg', 'kuti_saksi.jpg', 'kuti_saksi.jpg', 'kuti_filiz.jpg', 'kuti_filiz.jpg', 'kuti_cicek.jpg'],
+                          stages: ['kuti_saksi.jpg', 'kuti_saksi_tohum.jpg', 'kuti_saksi_sulu.jpg', 'kuti_filiz.jpg', 'kuti_filiz.jpg', 'kuti_cicek.jpg'],
              done: '🎉 Kuti tohumunu harika bir şekilde yetiştirdi!' }
   };
 
