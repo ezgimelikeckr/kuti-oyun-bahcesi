@@ -75,7 +75,7 @@ body::before {
   inset: -20px;
   height: calc(100vh + 40px);
   height: calc(100dvh + 40px);
-  background: url('kuti_anasayfa_arkaplan.png') no-repeat center center / cover;
+  background: url('assets/kuti_anasayfa_arkaplan.png') no-repeat center center / cover, url('kuti_anasayfa_arkaplan.png') no-repeat center center / cover;
   filter: blur(9px);
   transform: scale(1.06);
   z-index: -2;
@@ -463,7 +463,7 @@ div.parent-modal-box .modal-close-btn:hover {
   position: fixed;
   inset: 0;
   background-color: #FFF8E1;
-  background-image: url('kuti_giris_arkaplan.jpg');
+  background-image: url('assets/kuti_giris_arkaplan.jpg'), url('kuti_giris_arkaplan.jpg');
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -509,8 +509,8 @@ div.parent-modal-box .modal-close-btn:hover {
 
 .welcome-card-box h2 {
   color: #E64A19;
-  font-family: "Fredoka", sans-serif;
-  font-size: 1.50rem;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
   font-weight: 800;
   margin-bottom: 0.3rem;
 }
@@ -527,9 +527,9 @@ div.parent-modal-box .modal-close-btn:hover {
   border: none;
   border-radius: var(--radius-pill);
   padding: 0.85rem 1.75rem;
-  font-family: "Nunito", sans-serif;
-  font-weight: 800;
-  font-size: 16px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(255, 112, 67, 0.35);
   transition: all 0.2s ease;
@@ -559,7 +559,7 @@ div.parent-modal-box .modal-close-btn:hover {
   content: '';
   position: absolute;
   inset: -20px;
-  background: url('kuti_anasayfa_arkaplan.png') no-repeat center center / cover;
+  background: url('assets/kuti_anasayfa_arkaplan.png') no-repeat center center / cover, url('kuti_anasayfa_arkaplan.png') no-repeat center center / cover;
   filter: blur(7px);
   transform: scale(1.06);
   z-index: 0;
@@ -1067,19 +1067,19 @@ div.parent-modal-box .modal-close-btn:hover {
   box-shadow: 0 3px 6px rgba(0,0,0,0.04);
 }
 
-.category-card.duygu { border-color: #FFCDD2; --corner-bg-img: url('kuti_corner_duygu.jpg'); }
+.category-card.duygu { border-color: #FFCDD2; --corner-bg-img: url('assets/kuti_corner_duygu.jpg'), url('kuti_corner_duygu.jpg'); }
 .category-card.duygu .pastel-icon-box { background: var(--pastel-red-bg); color: var(--pastel-red-main); }
 .category-card.duygu .btn-play { background: var(--pastel-red-main); }
 
-.category-card.beceri { border-color: #C8E6C9; --corner-bg-img: url('kuti_corner_beceri.jpg'); }
+.category-card.beceri { border-color: #C8E6C9; --corner-bg-img: url('assets/kuti_corner_beceri.jpg'), url('kuti_corner_beceri.jpg'); }
 .category-card.beceri .pastel-icon-box { background: var(--pastel-green-bg); color: var(--pastel-green-main); }
 .category-card.beceri .btn-play { background: var(--pastel-green-main); }
 
-.category-card.ozbakim { border-color: #FFE0B2; --corner-bg-img: url('kuti_corner_ozbakim.jpg'); }
+.category-card.ozbakim { border-color: #FFE0B2; --corner-bg-img: url('assets/kuti_corner_ozbakim.jpg'), url('kuti_corner_ozbakim.jpg'); }
 .category-card.ozbakim .pastel-icon-box { background: var(--pastel-orange-bg); color: var(--pastel-orange-main); }
 .category-card.ozbakim .btn-play { background: var(--pastel-orange-main); }
 
-.category-card.doga { border-color: #B2DFDB; --corner-bg-img: url('kuti_corner_doga.jpg'); }
+.category-card.doga { border-color: #B2DFDB; --corner-bg-img: url('assets/kuti_corner_doga.jpg'), url('kuti_corner_doga.jpg'); }
 .category-card.doga .pastel-icon-box { background: var(--pastel-teal-bg); color: var(--pastel-teal-main); }
 .category-card.doga .btn-play { background: var(--pastel-teal-main); }
 
@@ -1109,7 +1109,7 @@ div.parent-modal-box .modal-close-btn:hover {
 .sleep-mode-overlay {
   position: fixed;
   inset: 0;
-  background-image: linear-gradient(180deg, rgba(10,10,35,0.15) 0%, rgba(10,10,35,0.55) 62%, rgba(5,5,20,0.88) 100%), url('kuti_uyku.jpg');
+  background-image: linear-gradient(180deg, rgba(10,10,35,0.15) 0%, rgba(10,10,35,0.55) 62%, rgba(5,5,20,0.88) 100%), url('assets/kuti_uyku.jpg'), url('kuti_uyku.jpg');
   background-size: cover;
   background-position: center;
   z-index: 2000;
@@ -1699,11 +1699,11 @@ div.parent-modal-box .modal-close-btn:hover {
 }
 
 /* Her banner'ın kullandığı görsel adı burada, tek bir yerde toplu duruyor */
-.parent-tab-banner-overview  { background-image: url('kuti_parent_banner_ana.png'); }
-.parent-tab-banner-sure      { background-image: url('kuti_parent_banner_sure.png'); }
-.parent-tab-banner-yas       { background-image: url('kuti_parent_banner_yas.png'); }
-.parent-tab-banner-makaleler { background-image: url('kuti_parent_banner_makaleler.png'); }
-.parent-tab-banner-kitaplik  { background-image: url('kuti_parent_banner_kitaplik.png'); }
+.parent-tab-banner-overview  { background-image: url('assets/kuti_parent_banner_ana.png'), url('kuti_parent_banner_ana.png'); }
+.parent-tab-banner-sure      { background-image: url('assets/kuti_parent_banner_sure.png'), url('kuti_parent_banner_sure.png'); }
+.parent-tab-banner-yas       { background-image: url('assets/kuti_parent_banner_yas.png'), url('kuti_parent_banner_yas.png'); }
+.parent-tab-banner-makaleler { background-image: url('assets/kuti_parent_banner_makaleler.png'), url('kuti_parent_banner_makaleler.png'); }
+.parent-tab-banner-kitaplik  { background-image: url('assets/kuti_parent_banner_kitaplik.png'), url('kuti_parent_banner_kitaplik.png'); }
 
 /* ==========================================================================
    EBEVEYN KÖŞESİ — YENİ AKIŞ: ANA PANEL + ALT MENÜ + TEK TEK AÇILAN PANELLER

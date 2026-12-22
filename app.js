@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
       box.style.flexDirection = "row";
       box.style.gap = "10px";
       box.innerHTML = `
-        <img src="${kutiIconImg}" alt="Kuti" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1.5px solid ${borderColor};">
+        <img src="assets/${kutiIconImg}" onerror="this.onerror=null;this.src='${kutiIconImg}'" alt="Kuti" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1.5px solid ${borderColor};">
         <span>${message}</span>
       `;
     };
@@ -912,10 +912,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // 6 yaş: Kuti'nin Örüntü Bahçesi (renk/şekil/boyut örüntüsünü tamamla - çoklu kriter)
   const GARDEN_STEPS = [
     { id: 'sun',    icon: '☀️', name: 'Güneş', scene: 'gunesli_bahce', img: G('kuti_sevimli_gunes.png') },
-    { id: 'tree',   icon: '🌳', name: 'Ağaç',  scene: 'agacli_bahce',  img: G('kuti_agac.png') },
-    { id: 'bench',  icon: '🪑', name: 'Bank',  scene: 'bankli_bahce',  img: G('kuti_bank.png') },
-    { id: 'grass',  icon: '🌱', name: 'Çimen', scene: 'cimenli_bahce', img: G('kuti_cimen.png') },
-    { id: 'flower', icon: '🌸', name: 'Çiçek', scene: 'cicekli_bahce', img: G('kuti_cicek.jpg') }
+    { id: 'tree',   icon: '🌳', name: 'Ağaç',  scene: 'agacli_bahce',  img: G('kuti_agac.jpg') },
+    { id: 'bench',  icon: '🪑', name: 'Bank',  scene: 'bankli_bahce',  img: G('kuti_bank.jpg') },
+    { id: 'grass',  icon: '🌱', name: 'Çimen', scene: 'cimenli_bahce', img: G('kuti_cimen.jpg') },
+    { id: 'flower', icon: '🌸', name: 'Çiçek', scene: 'cicekli_bahce', img: G('kuti_bahce_cicek.jpg') }
   ];
 
   // 4-5 yaş: bahçe sahnesi adım adım tamamlanır (görseller bu sırayla hazırlandığı için sıra sabit)
@@ -1136,7 +1136,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const posX = totalCols > 1 ? (c / (totalCols - 1)) * 100 : 0;
         const posY = totalRows > 1 ? (r / (totalRows - 1)) * 100 : 0;
         
-        slot.style.backgroundImage = "url('kuti_mascot.jpg')";
+        slot.style.backgroundImage = "url('assets/kuti_mascot.jpg'), url('kuti_mascot.jpg')";
         slot.style.backgroundSize = `${totalCols * 100}% ${totalRows * 100}%`;
         slot.style.backgroundPosition = `${posX}% ${posY}%`;
 
@@ -1155,7 +1155,7 @@ document.addEventListener('DOMContentLoaded', () => {
       piece.className = 'puzzle-cut-piece drag-source';
       piece.draggable = true;
       piece.dataset.targetSlot = idx;
-      piece.style.backgroundImage = "url('kuti_mascot.jpg')";
+      piece.style.backgroundImage = "url('assets/kuti_mascot.jpg'), url('kuti_mascot.jpg')";
       piece.style.backgroundSize = `${totalCols * 100}% ${totalRows * 100}%`;
       piece.style.backgroundPosition = `${posX}% ${posY}%`;
 
@@ -1230,10 +1230,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const list = (typeof window !== 'undefined' && window.GORSEL_LISTESI) || null;
     const listed = list ? (list[imgKey(name)] || (IMG_ALIAS[name] || []).map(a => list[imgKey(a)]).filter(Boolean)[0] || []) : [];
     const names = [name].concat(IMG_ALIAS[name] || []);
-    const dirs = [dir].concat(IMG_EXTRA_DIRS).filter((d, i, arr) => arr.indexOf(d) === i);
-    const exts = [ext, '.jpg', '.png', '.jpeg', '.webp'].filter((e, i, arr) => e && arr.indexOf(e) === i);
+    // Önce assets/, sonra proje kökü (eski yerleşim). Uzantı: asıl uzantı, sonra .jpg / .png
+    const dirs = [dir === '' ? 'assets/' : dir, 'assets/', ''].filter((d, i, arr) => arr.indexOf(d) === i);
+    const exts = [ext, '.jpg', '.png'].filter((e, i, arr) => e && arr.indexOf(e) === i);
     const out = [];
-    exts.forEach(e => dirs.forEach(d => names.forEach(n => out.push(d + n + e))));
+    dirs.forEach(d => exts.forEach(e => names.forEach(n => out.push(d + n + e))));
     return listed.concat(out.filter(p => !listed.includes(p)));
   }
 
@@ -1840,8 +1841,7 @@ document.addEventListener('DOMContentLoaded', () => {
       initTapOrderGame(document.getElementById('doga-lifecycle-row'), [
         { id: 'seed',    label: 'Tohum', emoji: '🌰', img: G('kuti_tohum.jpg') },
         { id: 'sprout',  label: 'Filiz', emoji: '🌱', img: G('kuti_filiz.jpg') },
-        { id: 'sapling', label: 'Fidan', emoji: '🌿', img: G('kuti_fidan.jpg') },
-        { id: 'tree',    label: 'Ağaç',  emoji: '🌳', img: G('kuti_agac.jpg') }
+        { id: 'flower',  label: 'Çiçek', emoji: '🌸', img: G('kuti_cicek.jpg') }
       ], "🎉 Bitkinin büyüme sırası doğru kuruldu!", () => gameDone('doga', 2800));
 
       initLitterGame(document.getElementById('doga-litter-area'));
@@ -1855,10 +1855,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const ageConfig = {
     '3': {
       badge: '3 Yaş (Minik Keşifçiler)',
-      duyguDesc: 'Kuti’nin Duygu Yüzleri — doğru duyguyu seç.',
-      beceriDesc: 'Kuti’nin Renk Yolu — söylenen renge dokun.',
-      ozbakimDesc: 'Kuti ellerini yıkıyor ve Giyinmeye Hazırlanıyor.',
-      dogaDesc: 'Kuti’nin Hava Durumu — gökyüzüne uygun ikonu seç.',
+      duyguDesc: 'Kuti ne hissediyor? — doğru duyguyu bul.',
+      beceriDesc: 'Kuti’nin Renk Yolu ve yapboz — söylenen renge dokun.',
+      ozbakimDesc: 'El yıkama eşleştirme ve havaya göre giydirme.',
+      dogaDesc: 'Gökyüzüne uygun havayı bul ve bitkini büyüt.',
       emotions: [
         { label: 'Mutlu', name: 'Mutlu', image: 'kuti_mutlu.png' },
         { label: 'Üzgün', name: 'Üzgün', image: 'kuti_uzgun.png' },
@@ -1873,10 +1873,10 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     '4-5': {
       badge: '4-5 Yaş (Meraklı Filizler)',
-      duyguDesc: 'Kuti’nin Duygu Hikâyesi — hisset ve çözüm bul.',
-      beceriDesc: 'Bahçeyi tamamla ve 4 parça yapbozu çöz.',
+      duyguDesc: 'Resimdeki Kuti ne hissediyor? — doğru yüzü seç.',
+      beceriDesc: 'Bahçeyi adım adım tamamla ve 4 parça yapbozu çöz.',
       ozbakimDesc: 'Kuti’nin Sabah Sırası ve hava durumuna göre giydirme.',
-      dogaDesc: 'Kuti’nin Mevsimini Bul ve tohum yetiştir.',
+      dogaDesc: 'Kuti’nin Mevsimini Bul ve tohumu çiçeğe dönüştür.',
       emotions: [
         { label: 'Mutlu', name: 'Mutlu', image: 'kuti_mutlu.png' },
         { label: 'Üzgün', name: 'Üzgün', image: 'kuti_uzgun.png' },
@@ -1892,10 +1892,10 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     '6+': {
       badge: '6+ Yaş (Bilge Çiçekler)',
-      duyguDesc: "Kuti’nin Duygu Hikâyesini Kur — hikâyeyi tamamla.",
-      beceriDesc: "Örüntü bahçesi, 9 parça yapboz ve hafıza oyunu.",
-      ozbakimDesc: 'Kuti’nin Bir Günü — sabahtan geceye rutin.',
-      dogaDesc: 'Bahçesini Temizliyorum — doğal/çöp ayırt et.',
+      duyguDesc: "Hikâye resimlerini sıraya diz ve Kuti’nin duygusunu bul.",
+      beceriDesc: "Filleri sırala, 9 parça yapbozu çöz, hafıza oyununu oyna.",
+      ozbakimDesc: 'Kuti’nin Bir Günü — sabahtan geceye rutin ve giydirme.',
+      dogaDesc: 'Bitkinin yaşam döngüsü ve bahçedeki çöpleri topla.',
       emotions: [
         { label: 'Mutlu', name: 'Mutlu', image: 'kuti_mutlu.png' },
         { label: 'Üzgün', name: 'Üzgün', image: 'kuti_uzgun.png' },
