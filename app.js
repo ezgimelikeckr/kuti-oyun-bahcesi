@@ -7,78 +7,26 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // Üst Kuti Maskotlu Görsel Geri Bildirim ve İpucu Sistemi
-  // Doğru / yanlış geri bildirimi: "Doğru yoldasın!" ve "Bir daha düşün ve tekrar dene" görselleri.
-  // FEEDBACK_CAPTION = false yaparsan sadece görsel görünür (altındaki küçük açıklama yazısı kalkar).
-  const FEEDBACK_CAPTION = false;
-  const FEEDBACK_IMG = { success: 'dogru_cevap.png', error: 'yanlis_cevap.png' };
+  // Doğru / yanlış geri bildirimi: arka plan bulanık, ortada büyük Kuti kartı
+  const FEEDBACK_FOX = 'assets/kuti_tilki.png';
   let feedbackTimer = null;
-
   function showVisualFeedback(message, type = "success") {
-    let box = document.getElementById("kuti-visual-feedback-card");
-
+    let box = document.getElementById('kuti-visual-feedback-card');
     if (!box) {
-      box = document.createElement("div");
-      box.id = "kuti-visual-feedback-card";
-      box.style.cssText = "position: fixed; top: 12px; left: 50%; transform: translateX(-50%); background: #E0F2F1; border: 2px solid #00796B; color: #004D40; padding: 10px 20px; border-radius: 20px; font-weight: 700; z-index: 99999; opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease; pointer-events: none; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); font-size: 0.9rem;";
+      box = document.createElement('div');
+      box.id = 'kuti-visual-feedback-card';
       document.body.appendChild(box);
     }
-    box.style.position = "fixed";
-
-    // Yazılı kart (bilgi mesajları ve görsel bulunamazsa)
-    const renderTextCard = () => {
-      const kutiIconImg = type === "success" ? "kuti_mutlu.png" : "kuti_merakli.png";
-      const bgColor = type === "success" ? "#E8F5E9" : type === "error" ? "#FFEBEE" : "#E0F2F1";
-      const borderColor = type === "success" ? "#4CAF50" : type === "error" ? "#E57373" : "#00796B";
-      const textColor = type === "success" ? "#1B5E20" : type === "error" ? "#B71C1C" : "#004D40";
-      box.style.background = bgColor;
-      box.style.border = `2px solid ${borderColor}`;
-      box.style.color = textColor;
-      box.style.padding = "10px 20px";
-      box.style.borderRadius = "20px";
-      box.style.boxShadow = "0 4px 12px rgba(0,0,0,0.12)";
-      box.style.flexDirection = "row";
-      box.style.gap = "10px";
-      box.innerHTML = `
-        <img src="assets/${kutiIconImg}" onerror="this.onerror=null;this.src='${kutiIconImg}'" alt="Kuti" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1.5px solid ${borderColor};">
-        <span>${message}</span>
-      `;
-    };
-
-    if (FEEDBACK_IMG[type]) {
-      // Görselli geri bildirim (kenarlıksız, görselin kendi çerçevesiyle)
-      box.style.background = "transparent";
-      box.style.border = "none";
-      box.style.padding = "0";
-      box.style.borderRadius = "0";
-      box.style.boxShadow = "none";
-      box.style.flexDirection = "column";
-      box.style.gap = "4px";
-      box.innerHTML = "";
-      const img = document.createElement("img");
-      img.className = "feedback-banner";
-      img.alt = type === "success" ? "Doğru yoldasın!" : "Bir daha düşün ve tekrar dene";
-      img.draggable = false;
-      setImgWithFallback(img, [G(FEEDBACK_IMG[type])], renderTextCard);
-      box.appendChild(img);
-      if (FEEDBACK_CAPTION && message) {
-        const cap = document.createElement("span");
-        cap.className = "feedback-caption";
-        cap.textContent = message;
-        box.appendChild(cap);
-      }
-    } else {
-      renderTextCard();
-    }
-
-    box.style.opacity = "1";
-    box.style.transform = "translateX(-50%) translateY(4px)";
-
+    const isError = type === 'error';
+    const isNotice = message.startsWith('Ekran süresi');
+    const title = isNotice ? message : (isError ? 'Tekrar dene!' : 'Doğru bildin!');
+    box.innerHTML = `<div class="fb-card${isError ? ' fb-error' : ''}">
+      <img src="${FEEDBACK_FOX}" alt="Kuti">
+      <span>${title}</span>
+    </div>`;
+    box.classList.add('show');
     clearTimeout(feedbackTimer);
-    feedbackTimer = setTimeout(() => {
-      box.style.opacity = "0";
-      box.style.transform = "translateX(-50%) translateY(0)";
-    }, 2400);
+    feedbackTimer = setTimeout(() => box.classList.remove('show'), 1800);
   }
 
   const welcomeOverlay = document.getElementById('kuti-welcome-overlay');

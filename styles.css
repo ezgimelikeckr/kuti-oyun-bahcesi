@@ -2286,11 +2286,14 @@ div.parent-modal-box .modal-close-btn:hover {
 .game-next-btn { margin-left: 0.5rem; padding: 0.35rem 0.9rem; border: 2px solid #FFB74D; border-radius: 999px; background: #FFF3E0; color: #E65100; font-family: var(--font-heading); font-weight: 800; font-size: 0.8rem; cursor: pointer; touch-action: manipulation; }
 .game-next-btn:hover { background: #FFE0B2; }
 
-/* Geri bildirim: ekranın ortasında ve büyük */
-#kuti-visual-feedback-card { top: 50% !important; transform: translate(-50%, -50%) !important; font-size: 1.4rem !important; }
-.feedback-banner { width: min(600px, 90vw); }
-
 /* Ebeveyn paneli: resim küçülsün, Önceki/Sonraki kartların üstüne binmesin */
 #parent-panel-main img { max-height: 38vh; width: auto; max-width: 100%; margin-inline: auto; }
 .parent-panel-detail:not(.parent-panel-active) { display: none !important; }
 .how-nav { position: static !important; }
+
+/* Doğru / yanlış ekranı */
+#kuti-visual-feedback-card { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; background: rgba(30, 25, 50, 0.25); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; pointer-events: none; }
+#kuti-visual-feedback-card.show { opacity: 1; visibility: visible; }
+.fb-card { display: flex; align-items: center; justify-content: center; gap: 24px; width: min(620px, 92vw); min-height: 200px; padding: 20px 32px; box-sizing: border-box; border-radius: 40px; background: #E8F5E9; border: 4px solid #4CAF50; color: #1B5E20; font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 800; text-align: center; box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+.fb-card.fb-error { background: #FFF3E0; border-color: #FF8A50; color: #BF360C; }
+.fb-card img { width: 30%; max-width: 170px; height: auto; }
