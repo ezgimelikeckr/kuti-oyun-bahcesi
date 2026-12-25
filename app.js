@@ -8,9 +8,12 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   // Doğru / yanlış geri bildirimi: arka plan bulanık, ortada büyük Kuti kartı
-  const FEEDBACK_FOX = 'assets/kuti_tilki.png';
-  let feedbackTimer = null;
+ const FEEDBACK_FOX = 'assets/kuti_tilki.png'; 
+ let feedbackTimer = null;
+
   function showVisualFeedback(message, type = "success") {
+    // Ara adımlarda kart çıkmaz; yalnızca yanlışta ve oyun tamamlanınca çıkar
+    if (type === 'info' || message === 'Doğru yere yerleşti!' || message === 'Harika eşleşme!') return;
     let box = document.getElementById('kuti-visual-feedback-card');
     if (!box) {
       box = document.createElement('div');
@@ -422,7 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'Üzgün':    { img: 'kuti_uzgun.png',   emoji: '😢' },
     'Kızgın':   { img: 'kuti_ofkeli.png',  emoji: '😠' },
     'Meraklı':  { img: 'kuti_merakli.png', emoji: '🤔' },
-    'Şaşırmış': { img: 'kuti_sasirmis.png', emoji: '😲' }
+    'Şaşırmış': { img: 'kuti_saskin.png', emoji: '😲' }
   };
   function emoName(opt) { return opt.face || opt.name || (opt.label || '').replace(/^[^\p{L}]+/u, '').trim(); }
 
@@ -472,9 +475,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderFeelRound(wrapper, title, scene, level) {
     wrapper.innerHTML = `
       <div style="text-align:center;">
-        <p style="font-size:0.85rem; font-weight:700; color:var(--corner-color); margin-bottom:0.5rem;">${title}</p>
+        <p style="font-size:0.85rem; font-weight:700; color:var(--corner-color); margin-bottom:0.5rem;">💭 Sence Kuti ne hissetmiş olabilir?</p>
         <div id="duygu-pic" class="story-pic"></div>
-        <p style="font-size:0.8rem; font-weight:700; color:#B71C1C; margin-bottom:0.5rem;">Kuti ne hissediyor?</p>
         <div id="duygu-feel-options" style="display:flex; flex-wrap:wrap; gap:0.6rem; justify-content:center;"></div>
       </div>`;
     document.getElementById('duygu-pic').appendChild(makeImg(scene.img, 'Kuti', '🦊', 'story-pic-img'));
