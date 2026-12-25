@@ -400,13 +400,13 @@ document.addEventListener('DOMContentLoaded', () => {
       title: "💭 Kuti Ne Hissediyor?",
       scenes: [
         { img: G('kuti_oyuncagini_kaybediyor.jpg'), answer: 'Üzgün',  others: ['Mutlu', 'Kızgın'] },
-        { img: G('kuti_kule_dusuyor.jpg'),          answer: 'Şaşırmış', others: ['Mutlu', 'Kızgın'] }
+        { img: G('kuti_kule_dusuyor.jpg'),          answer: 'Şaşkın', others: ['Mutlu', 'Kızgın'] }
       ]
     },
     '6+': {
       title: "💭 Kuti'nin Duygu Hikâyesi",
       feelScenes: [
-        { img: G('kuti_yagmur.jpg'),    answer: 'Üzgün', others: ['Mutlu', 'Şaşırmış'] },
+        { img: G('kuti_yagmur.jpg'),    answer: 'Üzgün', others: ['Mutlu', 'Şaşkın'] },
         { img: G('kuti_unutuyor.jpg'),  answer: 'Üzgün', others: ['Mutlu', 'Kızgın'] }
       ],
       // Hikâye sıralama: resimler doğru sıraya dizilir (başlangıç → sorun → fikir → son)
@@ -425,7 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'Üzgün':    { img: 'kuti_uzgun.png',   emoji: '😢' },
     'Kızgın':   { img: 'kuti_ofkeli.png',  emoji: '😠' },
     'Meraklı':  { img: 'kuti_merakli.png', emoji: '🤔' },
-    'Şaşırmış': { img: 'kuti_saskin.png', emoji: '😲' }
+    'Şaşkın': { img: 'kuti_saskin.png', emoji: '😲' }
   };
   function emoName(opt) { return opt.face || opt.name || (opt.label || '').replace(/^[^\p{L}]+/u, '').trim(); }
 
