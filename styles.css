@@ -2289,3 +2289,8 @@ div.parent-modal-box .modal-close-btn:hover {
 /* Geri bildirim: ekranın ortasında ve büyük */
 #kuti-visual-feedback-card { top: 50% !important; transform: translate(-50%, -50%) !important; font-size: 1.4rem !important; }
 .feedback-banner { width: min(600px, 90vw); }
+
+/* Ebeveyn paneli: resim küçülsün, Önceki/Sonraki kartların üstüne binmesin */
+#parent-panel-main img { max-height: 38vh; width: auto; max-width: 100%; margin-inline: auto; }
+.parent-panel-detail:not(.parent-panel-active) { display: none !important; }
+.how-nav { position: static !important; }
